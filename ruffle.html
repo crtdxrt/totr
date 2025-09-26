@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="drive.png">
+  <meta charset="UTF-8">
+  <title>My Drive - Flash Emulator</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: #1a0033;
+      text-align: center;
+    }
+
+    .content-box {
+      width: 95%;
+      max-width: 1200px;
+      margin: auto;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* Fullscreen button */
+    #fullscreen-btn {
+      display: inline-block;
+      margin: 10px auto;
+      padding: 8px 20px;
+      font-size: 16px;
+      background-color: #4a148c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #fullscreen-btn:hover {
+      background-color: #7b1fa2;
+      transform: scale(1.05);
+    }
+
+    /* iframe emulator */
+    iframe {
+      width: 100%;
+      height: 90vh;
+      border-radius: 12px;
+      border: none;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <img src="ruffle-logo.png" alt="Logo" class="logo">
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="search.html">Search</a>
+  </nav>
+
+  <div class="content-box">
+    <h1>Flash Emulator</h1>
+
+    <!-- Ruffle demo iframe -->
+    <iframe id="flash-emulator" src="https://ruffle.rs/demo/" title="Flash Emulator"></iframe>
+
+    <!-- Fullscreen button -->
+    <button id="fullscreen-btn">Fullscreen</button>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="fade.js"></script>
+
+  <script>
+    const fsBtn = document.getElementById("fullscreen-btn");
+    const emulatorIframe = document.getElementById("flash-emulator");
+
+    fsBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        emulatorIframe.requestFullscreen().catch(err => alert(err));
+      } else {
+        document.exitFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
+

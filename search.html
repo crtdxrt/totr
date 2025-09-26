@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="icon" type="image/png" href="icon.png">
+  <meta charset="UTF-8">
+  <title>Search</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Floating + inflation animations */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .search-container {
+      text-align: center;
+      margin: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .search-input {
+      padding: 10px;
+      width: 260px;
+      border-radius: 12px;
+      border: 1px solid #555;
+      outline: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input:hover,
+    .search-input:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(150, 100, 255, 0.7);
+    }
+
+    .search-button {
+      padding: 10px 18px;
+      margin-left: 8px;
+      border: none;
+      border-radius: 12px;
+      background: purple;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .search-button:hover {
+      transform: scale(1.1);
+      background: rgb(180, 0, 180);
+    }
+
+    .results {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .game-item {
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <audio autoplay loop>
+    <source src="bgMusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="logo.png" alt="Logo" class="logo">
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="search.html">Search</a>
+  </nav>
+
+  <div class="content-box">
+    <h1>Search</h1>
+    <div class="search-container">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search pages or games...">
+      <button onclick="searchPages()" class="search-button">Search</button>
+    </div>
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="fade.js"></script>
+  <script src="pages.js"></script>
+  <script>
+    function searchPages() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = "";
+
+      const matches = pages.filter(page => page.name.toLowerCase().includes(input));
+
+      if (matches.length > 0) {
+        matches.forEach(page => {
+          const item = document.createElement("div");
+          item.classList.add("game-item");
+          item.innerHTML = `<a href="${page.link}">${page.name}</a>`;
+          resultsDiv.appendChild(item);
+        });
+      } else {
+        resultsDiv.innerHTML = "<p>No results found.</p>";
+      }
+    }
+
+    // Load query from index redirect
+    window.onload = function() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const query = urlParams.get("q");
+      if (query) {
+        document.getElementById("searchInput").value = query;
+        searchPages();
+      }
+    };
+  </script>
+</body>
+</html>
+

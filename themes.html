@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Theme Selector</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      text-align: center;
+      margin: 0;
+      background: #111;
+      transition: background 0.5s ease, font-family 0.5s ease;
+    }
+
+    .theme-container {
+      margin-top: 100px;
+      color: white;
+    }
+
+    .theme-button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .theme-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(255,255,255,0.6);
+    }
+
+    /* Theme button colors */
+    .orange-red { background: linear-gradient(45deg, orange, red); color: white; }
+    .dark-red { background: darkred; color: white; }
+    .christmas { background: linear-gradient(45deg, green, red); color: white; }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="theme-container">
+    <h1>Choose a Theme</h1>
+    <button class="theme-button orange-red" onclick="setTheme('orange-red')">Orange / Red</button>
+    <button class="theme-button dark-red" onclick="setTheme('dark-red')">Dark Red</button>
+    <button class="theme-button christmas" onclick="setTheme('christmas')">Christmas</button>
+  </div>
+
+  <script src="particles.js"></script>
+  <script>
+    // Load stored theme on page load
+    window.onload = () => {
+      const savedTheme = localStorage.getItem("siteTheme");
+      if (savedTheme) setTheme(savedTheme);
+    };
+
+    function setTheme(theme) {
+      localStorage.setItem("siteTheme", theme);
+
+      if (theme === "orange-red") {
+        document.body.style.background = "linear-gradient(120deg, orange, red)";
+        document.body.style.fontFamily = "'Arial Black', sans-serif";
+        particleColor = "rgba(255, 120, 50, 0.8)";
+      }
+      else if (theme === "dark-red") {
+        document.body.style.background = "#2b0000";
+        document.body.style.fontFamily = "Georgia, serif";
+        particleColor = "rgba(180, 0, 0, 0.8)";
+      }
+      else if (theme === "christmas") {
+        document.body.style.background = "linear-gradient(120deg, green, red)";
+        document.body.style.fontFamily = "'Comic Sans MS', cursive";
+        particleColor = "rgba(0, 255, 0, 0.8)";
+      }
+    }
+  </script>
+</body>
+</html>
